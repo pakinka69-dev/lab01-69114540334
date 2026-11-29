@@ -1,6 +1,6 @@
 def to_grade(score):
     if score < 0 or score > 100:
-        raise ValueError("score must be between 0 and 100")
+        raise ValueError("Score must be between 0 and 100")
     if score >= 80:
         return "A"
     elif score >= 70:
@@ -12,16 +12,16 @@ def to_grade(score):
     else:
         return "F"
 
-
 def average(scores):
-    return sum(scores) / len(scores) if scores else 0
-
+    if not scores:
+        return 0
+    return round(sum(scores) / len(scores), 2)
 
 def is_pass(score):
     return score >= 50
 
-
 if __name__ == "__main__":
-    scores = [85, 72, 64, 91]
-    print("Average:", average(scores))
-    print("Grade:", to_grade(average(scores)))
+    scores = [80, 75, 79]
+    avg = average(scores)
+    print(f"Average: {avg}")
+    print(f"Grade: {to_grade(avg)}")
